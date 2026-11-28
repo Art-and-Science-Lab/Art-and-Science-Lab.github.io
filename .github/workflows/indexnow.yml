@@ -1,0 +1,94 @@
+name: IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Submit URLs to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 <<'PY'
+          import os
+          import subprocess
+          import json
+          import urllib.request
+          import urllib.parse
+          import time
+
+          host = "art-and-science-lab.github.io"
+          key = "1b7618b6190d48248d456a37f9a1d297"
+
+          before = os.environ.get("BEFORE", "")
+          after = os.environ["AFTER"]
+
+          if os.environ["EVENT"] == "workflow_dispatch":
+              files = subprocess.check_output(
+                  ["git", "ls-files", "-z"]
+              )
+          elif before and before != "0" * 40:
+              files = subprocess.check_output(
+                  ["git", "diff", "--name-only", "-z",
+                   before, after]
+              )
+          else:
+              files = subprocess.check_output(
+                  ["git", "ls-files", "-z"]
+              )
+
+          paths = files.decode("utf-8").split("\0")
+
+          urls = sorted({
+              f"https://{host}/" +
+              ("" if p == "index.html" else urllib.parse.quote(p))
+              for p in paths if p.endswith(".html")
+          })
+
+          if not urls:
+              print("No HTML changes. Skipped.")
+              raise SystemExit(0)
+
+          print("Waiting for GitHub Pages deployment...")
+          time.sleep(180)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/{key}.txt",
+              "urlList": urls
+          }
+
+          print(json.dumps(payload, indent=2))
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json; charset=utf-8"
+              },
+              method="POST"
+          )
+
+          with urllib.request.urlopen(request) as response:
+              print("IndexNow status:", response.status)
+          PY
