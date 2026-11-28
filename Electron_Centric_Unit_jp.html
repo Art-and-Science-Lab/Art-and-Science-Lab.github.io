@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>電子を基準とした単位系：コペルニクス的転回 | Art &amp; Science Lab</title>
+  <link rel="canonical" href="https://art-and-science-lab.github.io/Electron_Centric_Unit_jp.html" />
+  <meta name="robots" content="index,follow" />
+  <meta name="description" content="電子と光子を基準とするST自然単位系について考察する。">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5KMSX0B5WT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5KMSX0B5WT');
+  </script>
+  <style>
+    .particle-table { width:100%; border-collapse:collapse; margin:1em 0; }
+    .particle-table th,.particle-table td { padding:.65em; border-bottom:1px solid #bbb; text-align:left; }
+    .particle-table th:not(:first-child),.particle-table td:not(:first-child) { text-align:right; }
+    .table-scroll { overflow-x:auto; }
+    .chart-pair figcaption { text-align:center; }
+    .copernicus img { width:200px; max-width:100%; height:auto; }
+  </style>
+</head>
+
+
+<body class="home">
+  <header><div class="wrap"><div class="top"><div>
+    <h1>電子を基準とした単位系：コペルニクス的転回</h1>
+    <div class="role">Physics | Space | Time</div>
+    <div class="links">
+      <a class="pill" href="index.html">Home</a>
+      <a class="pill" href="https://zenodo.org/records/18820579" rel="noopener" target="_blank">Reference</a>
+      <a class="pill" href="Electron_Centric_Unit.html">English</a>
+    </div>
+    <p class="small">Classical Mechanics | Electromagnetism | Natural Unit</p>
+  </div></div></div></header>
+  <main><div class="wrap">
+      <section class="card">
+        <h2>1. コペルニクス的転回</h2>
+        <p>地球上に暮らす私たちにとって、太陽や月は地球の周りを回っているように見えます。地球を宇宙の中心と考えることは、私たちの日常的な観測からすれば、ごく自然な発想でした。しかし、地球を中心として水星や火星などの惑星の運動を記述しようとすると、その軌道は非常に複雑なものになります。</p>
+        <p>16世紀、ニコラウス・コペルニクスは、地球ではなく太陽を中心とする天体モデルを提唱しました。</p>
+        <figure class="portrait-group"><figure class="portrait copernicus"><img src="Copernicus.jpg" alt="Nicolaus Copernicus"><figcaption style="white-space: nowrap;">
+  ニコラウス・コペルニクス（1473–1543）
+</figcaption></figure></figure>
+        <figure class="chart-pair">
+          <div class="chart-box"><img src="Geocentric.png" alt="Geocentric model" class="chart-image"><figcaption>地球を中心とした天体の運動</figcaption></div>
+          <div class="chart-box"><img src="Heliocentric.png" alt="Heliocentric model" class="chart-image"><figcaption>太陽を中心とした天体の運動</figcaption></div>
+        </figure>
+        <p>ここで重要なのは、惑星の運動そのものが変化したわけではないということです。変化したのは、その運動を記述するための基準と、自然界に対する私たちの認識です。このように、従来の基準や前提を根本から見直すことによって、物事の理解が大きく変化することを、コペルニクス的転回と呼びます。</p>
+      </section>
+      <section class="card">
+        <h2>2. 万有引力の法則とクーロンの法則</h2>
+        <p>17世紀、アイザック・ニュートンは万有引力の法則を提唱しました。二つの物体の間に働く引力は、それぞれの質量 \(m\) と \(M\) の積に比例し、両者の中心間距離 \(R\) の二乗に反比例するというものです。</p>
+        <p>その約100年後、シャルル・オーギュスタン・ド・クーロンは、電荷を帯びた二つの粒子の間に働く静電気力について、同様の法則を見いだしました。静電気力の大きさは、それぞれの電荷 \(q\) と \(Q\) の積の絶対値に比例し、粒子間の距離 \(r\) の二乗に反比例します。</p>
+        <figure class="chart-pair">
+          <div class="chart-box"><img src="Gravitation.png" alt="Newton's law of gravitation" class="chart-image"><figcaption>万有引力の法則</figcaption><div class="eq">\[ F_G=G\frac{mM}{R^2} \]</div></div>
+          <div class="chart-box"><img src="Coulomb.png" alt="Coulomb's law" class="chart-image"><figcaption>クーロンの法則</figcaption><div class="eq">\[ F_E=k\frac{qQ}{r^2} \]</div></div>
+        </figure>
+        <p>ここで、\(G\) は万有引力定数、\(k\) はクーロン定数です。万有引力の法則とクーロンの法則は、対象とする物理現象が異なるにもかかわらず、極めてよく似た数学的構造を持っています。</p>
+        <p>本稿では、この二つの法則を出発点として、万有引力定数 \(G\) とクーロン定数 \(k\)、さらには真空の誘電率 \(\varepsilon_0\) および真空の透磁率 \(\mu_0\) が果たす役割を再考し、質量の単位（kilogram）と電荷の単位（coulomb）を、果たして独立した基本単位として扱う必要があるのかを考えてみたいと思います。</p>
+      </section>
+      <section class="card">
+        <h2>3. SI単位系</h2>
+        <p>現在、世界で広く使用されているSI単位系（International System of Units、フランス語：Système international d’unités、国際単位系）は、力学および電磁気学を記述するための基本単位として、時間（second）、長さ（meter）、質量（kilogram）、電流（ampere）を採用しています。これらの単位の歴史的な起源を振り返ってみましょう。</p>
+        <ul>
+          <li>Second（秒）： 地球の自転に基づき、1日の86,400分の1として定められました。</li>
+          <li>Meter（メートル）： 地球の赤道から北極までの子午線に沿った距離の1,000万分の1として定められました。</li>
+          <li>Kilogram（キログラム）： 水1リットルの質量を基準として定められました。</li>
+          <li>Ampere（アンペア）： 電磁気力に基づき、真空中で1メートル離れた2本の平行導線の間に、単位長さ当たり一定の力を生じさせる電流として定義されていました。</li>
+        </ul>
+        <p>現在では、これらの単位は普遍的な物理定数に基づいて再定義されていますが、その単位の大きさには、歴史的に人間の生活や地球環境を基準として定められた尺度が引き継がれています。その意味において、SI単位系は人間中心（Human-Centric）の単位系であると言えます。</p>
+        <p>地球を中心として天体の運動を記述することが惑星の軌道を複雑に見せたように、人間を中心とした単位系は、物理法則の記述を必要以上に複雑にしているのではないでしょうか。</p>
+        <p>本稿では、自然界に存在する最も基本的な粒子の一つである電子を基準として、電子中心（Electron-Centric）の単位系を構築します。</p>
+      </section>
+      <section class="card">
+        <h2>4. ST単位系</h2>
+        <p>前述の万有引力の法則とクーロンの法則を出発点として、万有引力定数とクーロン定数、さらには真空の誘電率と真空の透磁率の役割を再考すると、質量と電荷の単位はいずれも空間と時間の単位によって記述可能な組立単位として扱うことができます。この単位系をST単位系（Space-Time Unit System）と呼ぶこととします（<a href="https://zenodo.org/records/18820579" rel="noopener" target="_blank">Reference</a>）。</p>
+        <p>ST自然単位系では、空間の単位（Space）を \(S\)、時間の単位（Time）を \(T\) と表記します。質量の単位は \(S^3/T^2\)、電荷の単位は \(S^2/T\) となります。さらに、素電荷（\(e_0\)）と電子質量（\(m_0\)）は、次の関係式で結ばれます。</p>
+        <div class="eq">
+          \[ m_0=e_0c_0\tag{1} \]
+        </div>
+        <p>ここで、\(c_0\) は光速であり、\(1\ S/T\) です。SI単位系との混同を避けるため、本稿ではST単位系における物理量に下付きのゼロを付すこととします。</p>
+        <p>ST自然単位系では、光速、素電荷、電子質量の数値はいずれも1となります。</p>
+        <div class="eq">
+          \[ \begin{aligned} c_0&amp;=1\ S/T\\ e_0&amp;=1\ S^2/T\\ m_0&amp;=1\ S^3/T^2 \end{aligned} \]
+        </div>
+        <p>これらは、互いに無関係な物理量を恣意的に1としたものではありません。既存の物理法則に基づいて基準長を導出すると、古典電子半径（Classical Electron Radius）に一致します。</p>
+        <div class="eq">
+          \[ r_e=\frac{e^2}{4\pi\varepsilon_0m_ec^2} \approx2.81794\times10^{-15}\ \mathrm{m} \]
+        </div>
+        <p>したがって、古典電子半径を \(1\ S\)、光速を \(1\ S/T\) とすることで、素電荷と電子質量も、それぞれ \(1\ S^2/T\)、\(1\ S^3/T^2\) となり、物理量間の次元的整合性が保たれます。</p>
+        <p>ST自然単位系は、物理量の数値を簡略化しながらも、空間と時間による物理次元を保持する、<strong>次元付きの自然単位系（Dimensional Natural Unit System）</strong>です。</p>
+      </section>
+      <section class="card">
+        <h2>5. 電子と光子による空間と時間の定義</h2>
+        <p>特殊相対性理論では、光速は不変であり、空間と時間は相対的であるとされています。しかしながら、光速という概念そのものが、空間と時間の比として定義されています。つまり、光速を定義するためには、既に空間と時間という概念が存在することが前提となっています。そこで、光速（Speed of Light）ではなく、光子（Photon）という物理的実体を出発点として考えてみましょう。</p>
+        <p>ST単位系では、空間と時間を基準として電子と光子の物理的性質を記述するのではなく、逆に、電子と光子に固有の物理的性質を基準として、空間と時間の単位を定義することが可能です。</p>
+        <div class="eq">
+          \[ S=\frac{e_0}{c_0} \]
+        </div>
+        <div class="eq">
+          \[ T=\frac{e_0}{c_0^2} \]
+        </div>
+        <p>このように、空間と時間を物理学の出発点とするのではなく、自然界に存在する電子と光子を出発点として、空間と時間の基準を導出することができます。</p>
+        <p>ポール・ディラックが反粒子の存在を予言して以来、電子と陽電子の対消滅は実験的に確認され、今日では大学の学部レベルの物理実験においても観測可能な現象となっています。</p>
+        <p>一方、静止質量も電荷も持たない光子から、質量と電荷を有する電子と陽電子が生成される対生成という現象も存在します。</p>
+        <p>式（1）における質量（Mass）の次元を \(M\)、電荷（Charge）の次元を \(C\) と表記すると、光速の次元は、</p>
+        <div class="eq">
+          \[ [c_0]=\frac{M}{C} \]
+        </div>
+        <p>と、質量と電荷の比として表すことができます。同時に、</p>
+        <div class="eq">
+          \[ [c_0]=\frac{S}{T} \]
+        </div>
+        <p>と、空間と時間の比としても表すことができます。</p>
+        <p>したがって、ST単位系では、次の興味深い次元関係が成立します。</p>
+        <div class="eq">
+          \[ \frac{M}{C}=\frac{S}{T} \]
+        </div>
+        <p>あたかも光子が質量と電荷、さらには空間と時間をも対生成し、私たちの物理世界を豊かにしてくれているかのようです。</p>
+      </section>
+      <section class="card">
+        <h2>6. 素粒子物理学と原子核物理学</h2>
+        <p>式（1）は、当然のことながら、電子質量と素電荷の間に成立する関係式であり、すべての粒子に適用されるものではありません。陽子の電荷の大きさも同じく \(1\ S^2/T\) ですが、陽子の質量は電子質量の約1,836倍です。しかし、陽子は3つの価クォークから構成され、その内部では強い相互作用による複雑な物理現象が生じています。また、ミューオンやタウ粒子は、電子と同様に内部構造を持たない素粒子とされていますが、不安定であり、弱い相互作用によって崩壊します。</p>
+        <p>したがって、内部構造を持たず、安定した素粒子である電子を基準とし、その他の粒子の質量や電荷は、電子質量および素電荷に対する比率として記述することとします。</p>
+        <h3>ST自然単位系における粒子の質量と電荷</h3>
+        <div class="table-scroll"><table class="particle-table">
+          <tr><th>粒子</th><th>質量（\(S^3/T^2\)）</th><th>電荷（\(S^2/T\)）</th></tr>
+          <tr><td>電子（Electron）</td><td>1</td><td>−1</td></tr>
+          <tr><td>陽電子（Positron）</td><td>1</td><td>+1</td></tr>
+          <tr><td>ミューオン（Muon）</td><td>206.768</td><td>−1</td></tr>
+          <tr><td>タウ粒子（Tau）</td><td>約3,477</td><td>−1</td></tr>
+          <tr><td>陽子（Proton）</td><td>1,836.153</td><td>+1</td></tr>
+          <tr><td>中性子（Neutron）</td><td>1,838.684</td><td>0</td></tr>
+          <tr><td>光子（Photon）</td><td>0</td><td>0</td></tr>
+        </table></div>
+        <h3>ST自然単位系におけるクォークの質量と電荷</h3>
+        <div class="table-scroll"><table class="particle-table">
+          <tr><th>粒子</th><th>質量（\(S^3/T^2\)）</th><th>電荷（\(S^2/T\)）</th></tr>
+          <tr><td>アップ（Up）</td><td>約4.2</td><td>+2/3</td></tr>
+          <tr><td>ダウン（Down）</td><td>約9.1</td><td>−1/3</td></tr>
+          <tr><td>チャーム（Charm）</td><td>約2,485</td><td>+2/3</td></tr>
+          <tr><td>ストレンジ（Strange）</td><td>約183</td><td>−1/3</td></tr>
+          <tr><td>トップ（Top）</td><td>約338,000</td><td>+2/3</td></tr>
+          <tr><td>ボトム（Bottom）</td><td>約8,180</td><td>−1/3</td></tr>
+        </table></div>
+        <p>※ クォークの質量は、繰り込み方式やエネルギースケールに依存するため、代表的な質量値を電子質量で除した概算値です。</p>
+        <p>さらに、ST自然単位系におけるエネルギーの次元は、</p>
+        <div class="eq">
+          \[ [E]=\frac{S^5}{T^4} \]
+        </div>
+        <p>となります。エネルギーの単位を \(E\) と表記すると、電子の静止エネルギーは、質量とエネルギーの等価性に基づき、</p>
+        <div class="eq">
+          \[ E_0=m_0c_0^2=1\ E \]
+        </div>
+        <p>となります。</p>
+        <p>したがって、その他の粒子の静止エネルギーも、質量と同じ数値で表すことができます。例えば、陽子の質量は約 \(1836\ S^3/T^2\) であり、その静止エネルギーは約 \(1836\ E\) となります。そのため、電子ボルト（eV）などの別のエネルギー尺度を導入する必要もありません。</p>
+        <p>このように、電子を基準とすることで、粒子の質量、電荷、静止エネルギーを共通の尺度によって記述することが可能となり、物理世界をより直感的かつシンプルに表現することができるのがST単位系です。</p>
+      </section>
+      <section class="card">
+      <h2>Reference</h2>
+      <p class="note">※ 本ページはST単位系の構想を紹介するものです。詳細は以下の文献をご参照ください。</p>
+      <p>
+      <a href="https://zenodo.org/records/18820579" rel="noopener" target="_blank">
+      <b>Space-Time Unit System for Unifying Gravitational Mechanics, Electromagnetism and Quantum Physics</b>
+      </a>
+      </p>
+      </section>
+    </div></main>
+  <footer><div class="wrap">© <span id="y"></span> Art &amp; Science Lab. All rights reserved.</div></footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
