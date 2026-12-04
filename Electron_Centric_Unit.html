@@ -79,21 +79,140 @@
       <section class="card">
         <h2>4. The ST Unit System</h2>
         <p>Taking the laws of universal gravitation and electrostatics discussed above as our starting point, and reconsidering the roles of the gravitational constant, the Coulomb constant, the vacuum permittivity, and the vacuum permeability, we can treat the units of both mass and electric charge as derived units expressed solely in terms of space and time. We refer to this system as the Space-Time Unit System (ST Unit System) (<a href="https://doi.org/10.5281/zenodo.18112048" rel="noopener" target="_blank">Reference</a>).</p>
-        <p>In the ST Natural Unit System, the units of space and time are denoted by \(S\) and \(T\), respectively. The unit of mass is \(S^3/T^2\), and the unit of electric charge is \(S^2/T\). Furthermore, the elementary charge (\(e_0\)) and electron mass (\(m_0\)) are related by the following equation:</p>
-        <div class="eq">
-          \[ m_0=e_0c_0\tag{1} \]
-        </div>
-        <p>Here, \(c_0\) denotes the speed of light and equals \(1\ S/T\). To avoid confusion with SI, physical quantities in the ST Natural Unit System are denoted with a subscript zero in this article.</p>
-        <p>In the ST Natural Unit System, the numerical values of the speed of light, elementary charge, and electron mass are all unity.</p>
-        <div class="eq">
-          \[ \begin{aligned} c_0&amp;=1\ S/T\\ e_0&amp;=1\ S^2/T\\ m_0&amp;=1\ S^3/T^2 \end{aligned} \]
-        </div>
-        <p>These are not unrelated physical quantities arbitrarily set to unity. When the characteristic length is derived from established physical laws, it coincides with the classical electron radius.</p>
-        <div class="eq">
-          \[ r_e=\frac{e^2}{4\pi\varepsilon_0m_ec^2} \approx2.81794\times10^{-15}\ \mathrm{m} \]
-        </div>
-        <p>Thus, by setting the classical electron radius to \(1\ S\) and the speed of light to \(1\ S/T\), the elementary charge and electron mass become \(1\ S^2/T\) and \(1\ S^3/T^2\), respectively, while dimensional consistency among physical quantities is preserved.</p>
-        <p>The ST Natural Unit System is a <strong>Dimensional Natural Unit System</strong> that simplifies the numerical values of physical quantities while retaining their physical dimensions in terms of space and time.</p>
+        <p>
+          By applying Newton's law of universal gravitation and Coulomb's law,
+          as described above, to the electron, the kilogram and the coulomb,
+          the units of mass and electric charge, respectively, can be transformed
+          into derived units expressed in terms of meters and seconds using
+          the mass conversion factor \(\mu\) and the charge conversion factor
+          \(\varepsilon\), defined as follows:
+          </p>
+
+          \[
+          \mu=\frac{\mu_0}{4\pi}
+          \left(\frac{ec}{m_e}\right)^2
+          \]
+
+          \[
+          \varepsilon=\frac{\mu_0}{4\pi}
+          \frac{ec}{m_e}
+          \]
+
+          <p>
+          Using these conversion factors, the elementary charge and the electron
+          mass can be expressed as follows:
+          </p>
+
+          \[
+          e'_0=\varepsilon e
+          \approx8.44797\times10^{-7}\ \mathrm{m^2/s}
+          \]
+
+          \[
+          m'_0=\mu m_e
+          \approx253.264\ \mathrm{m^3/s^2}
+          \]
+
+          <p>
+          At this stage, the meter and the second, which serve as the reference
+          units of space and time, remain identical to those in the SI system.
+          Consequently, the speed of light \(c\) remains unchanged:
+          </p>
+
+          \[
+          c=299\,792\,458\ \mathrm{m/s}
+          \]
+
+          <p>
+          Dividing \(e'_0\) by the speed of light \(c\) yields a quantity
+          with the dimension of length, whose value coincides with
+          the classical electron radius \(r_e\).
+          Similarly, dividing \(e'_0\) by the square of the speed of light
+          \(c^2\) yields a quantity with the dimension of time,
+          corresponding to the time \(t_e\) required for light to travel
+          a distance equal to the classical electron radius.
+          </p>
+
+          \[
+          r_e=\frac{e'_0}{c}
+          \approx2.81794\times10^{-15}\ \mathrm{m}
+          \]
+
+          \[
+          t_e=\frac{e'_0}{c^2}
+          \approx9.39964\times10^{-24}\ \mathrm{s}
+          \]
+
+          <p>
+          Conversely, using these characteristic scales of length and time,
+          the elementary charge and the electron mass can be reconstructed
+          as follows:
+          </p>
+
+          \[
+          e'_0=\frac{r_e^2}{t_e}
+          \]
+
+          \[
+          m'_0=\frac{r_e^3}{t_e^2}
+          \]
+
+          <p>
+          However, the meter and the second used here are still units
+          historically rooted in the human scale.
+          To construct an electron-centric unit system, it is more natural
+          to adopt the classical electron radius as the fundamental unit
+          of space, \(1S\), and the time required for light to travel
+          this distance as the fundamental unit of time, \(1T\).
+          </p>
+
+          \[
+          1S=r_e
+          \]
+
+          \[
+          1T=t_e
+          \]
+
+          <p>
+          By transforming the reference scales of space and time
+          from the human scale to the electron scale,
+          the ST Natural Unit System is established.
+          </p>
+
+          <p>
+          In the ST Natural Unit System, the speed of light,
+          the elementary charge, and the electron mass are expressed
+          as follows, while retaining their respective physical dimensions:
+          </p>
+
+          \[
+          c_0=1\ \frac{S}{T}
+          \]
+
+          \[
+          e_0=1\ \frac{S^2}{T}
+          \]
+
+          \[
+          m_0=1\ \frac{S^3}{T^2}
+          \]
+
+          <p>
+          To avoid confusion with the SI system, physical quantities
+          expressed in the ST Natural Unit System will hereafter
+          be denoted with a subscript zero.
+          </p>
+
+          <p>
+          The elementary charge (\(e_0\)) and the electron mass (\(m_0\))
+          in the ST Natural Unit System are thus related by
+          the following equation:
+          </p>
+
+          \[
+          m_0=e_0c_0\tag{1}
+          \]
       </section>
       <section class="card">
         <h2>5. Defining Space and Time through Electrons and Photons</h2>
