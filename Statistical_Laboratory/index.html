@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="疑似患者データを使って、標本数による観測値と95%信頼区間の変動を体感する統計シミュレーター。">
+<title>標本変動シミュレーター</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V4M3 20h18M5 7c3 0 5 1 7 5s4 6 9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11" r="1.5" fill="currentColor"/><circle cx="16" cy="9" r="1.5" fill="currentColor"/></svg></span> Statistical Laboratory</div><span class="top-note">疑似データによる統計教育</span></div></header>
+<main>
+<section class="intro"><div><h1>標本変動シミュレーター</h1><p>標本数を変え、偶然のばらつきと真の確率曲線の関係を体感する。</p></div><div class="population"><span>固定母集団</span><strong>10,000,000 <small>周期</small></strong></div></section>
+<div class="layout">
+<aside class="panel controls">
+<section class="control-section"><h2>標本抽出</h2><label for="n-slider">標本数 <span class="en">Sample size</span></label><div class="sample-size"><input id="n-input" type="number" min="100" max="10000000" step="1" value="1000" aria-label="標本数"><span>周期</span></div>
+<input id="n-slider" type="range" min="2" max="7" step="0.01" value="3" aria-label="標本数（対数スケール）">
+<div class="slider-ticks"><span>100</span><span>1万</span><span>1,000万</span></div><div class="presets" aria-label="標本数のプリセット"><button data-n="1000">1,000</button><button data-n="10000">10,000</button><button data-n="100000">100,000</button><button data-n="1000000">1,000,000</button><button data-n="10000000" class="full">全母集団</button></div>
+<button class="primary" id="resample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 標本を再抽出</button><p class="subtle seedline">乱数シード <span id="seed-label">42</span> <span id="draw-label"></span></p><p class="small-note">同じシードでは標本を入れ子にして比較します。再抽出で別の無作為標本を生成します。</p></section>
+<section class="control-section"><h2>表示するデータ</h2>
+<label class="check"><input id="show-truth" type="checkbox" checked><span class="key truth"></span>真のGompertz曲線</label>
+<label class="check"><input id="show-fit" type="checkbox" checked><span class="key fit"></span>WNLSR推定曲線</label>
+<label class="check"><input id="show-obs" type="checkbox" checked><span class="key dot"></span>年齢別観測値</label>
+<label class="check"><input id="show-ci" type="checkbox" checked><span class="key ci"></span>95%信頼区間</label>
+</section>
+<section class="control-section assumptions"><h2>母集団の設定</h2><p class="subtitle">年齢分布：離散ガウス型</p><dl><div><dt>ピーク年齢</dt><dd>38 歳</dd></div><div><dt>幅 σ</dt><dd>3.7 歳</dd></div><div><dt>対象年齢</dt><dd>25–45 歳</dd></div></dl><p class="subtitle">真の生児獲得率：Gompertz</p><div class="equation">p(a) = y<sub>0</sub> × 2<sup>−3<sup>(a−x₀)/ω</sup></sup></div><dl><div><dt>y<sub>0</sub>（上限）</dt><dd>55%</dd></div><div><dt>x<sub>0</sub>（半値年齢）</dt><dd>39 歳</dd></div><div><dt>ω（減衰幅）</dt><dd>4 歳</dd></div></dl><p class="small-note">教育用の仮想値です。実患者の治療成績ではありません。</p></section>
+</aside>
+<div class="content">
+<section class="metrics" aria-label="抽出結果の要約"><div class="metric"><span>抽出標本数</span><strong id="metric-n">1,000</strong><small id="metric-frac">母集団の0.01%</small></div><div class="metric"><span>生児獲得数</span><strong id="metric-b">–</strong><small id="metric-p">–</small></div><div class="metric"><span>観測された年齢群</span><strong id="metric-age">–</strong><small>全21群のうち</small></div><div class="metric highlight"><span>真の曲線との誤差</span><strong id="metric-rmse">–</strong><small>均等重みRMSE（百分点）</small></div></section>
+<section class="panel chart-panel">
+<div class="panel-head"><div><h2>年齢別生児獲得率</h2><p>観測値・95% CI・WNLSR推定曲線</p></div><div class="legend"><span><i class="key truth"></i>理論値</span><span><i class="key fit"></i>推定曲線</span><span><i class="key dot"></i>観測値</span><span><i class="key ci"></i>95% CI</span></div></div>
+<div class="chart-wrap"><svg id="outcome-chart" viewBox="0 0 900 295" role="img" aria-label="年齢別の真の生児獲得率と標本観測値、95%信頼区間、WNLSR推定曲線"></svg></div>
+<div class="chart-caption"><span><b>点</b>：標本内の実測出生割合　<b>縦線</b>：Wilson 95%信頼区間</span><span>年齢をクリックすると詳細を表示</span></div>
+</section>
+<section class="panel distribution-panel"><div class="panel-head"><div><h2>年齢別の標本数</h2><p>母集団の年齢分布と無作為抽出の結果</p></div><div class="legend"><span><i class="key bar"></i>標本数</span><span><i class="key expected"></i>期待標本数</span></div></div><div class="chart-wrap"><svg id="count-chart" viewBox="0 0 900 172" role="img" aria-label="年齢別の標本数と期待標本数"></svg></div></section>
+<section class="panel detail-panel">
+<div class="panel-head"><div><h2>年齢別の観測結果</h2><p>同じ真の出生率でも、標本数で区間の広さが変わる。</p></div><label class="age-select">注目年齢 <select id="age-select"></select></label></div>
+<div class="age-summary" id="age-summary"></div>
+<div class="age-compare" id="age-compare"></div>
+</section>
+<section class="panel fit-panel"><div class="panel-head"><div><h2>回帰パラメータの変動</h2><p>Nで重み付けした非線形最小二乗回帰（WNLSR）</p></div><span class="fit-status" id="fit-status"></span></div><div class="table-wrap"><table class="fit-table"><thead><tr><th>パラメータ</th><th>母集団の真値</th><th>標本からの推定値</th><th>差</th></tr></thead><tbody id="fit-results"></tbody></table></div><p class="small-note">年齢群ごとの観測率と推定曲線の残差二乗をその群のNで重み付けして最小化。95% CIは各年齢の観測割合に対する区間であり、回帰曲線の信頼帯ではありません。</p></section>
+<section class="panel data-panel"><div class="panel-head"><div><h2>年齢別データ</h2><p>標本の観測値を確認・保存できます。</p></div><button id="csv" class="secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> CSV</button></div><details id="data-detail"><summary>全21年齢群を表示</summary><div class="table-wrap"><table><thead><tr><th>年齢</th><th>標本数 N</th><th>生児獲得数</th><th>観測率</th><th>95% CI</th><th>理論値</th><th>推定値</th></tr></thead><tbody id="data-table"></tbody></table></div></details></section>
+<footer><strong>このシミュレーターについて</strong><p>仮想母集団を年齢別・転帰別に固定し、非復元単純無作為抽出を行います。母集団の出生数は理論値×症例数を整数に丸めています。Wilson区間は一般的な二項比率区間（有限母集団補正なし）です。全母集団の実測値は丸め誤差を除き理論値に一致し、その有限母集団自体の割合には抽出誤差がありません。教育目的であり、個別患者の診療判断には使用できません。</p></footer>
+</div>
+</div>
+</main>
+</body></html>
